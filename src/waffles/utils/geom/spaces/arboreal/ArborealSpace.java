@@ -2,7 +2,6 @@ package waffles.utils.geom.spaces.arboreal;
 
 import waffles.utils.geom.spaces.Space;
 import waffles.utils.geom.spaces.arboreal.nodal.SpatialNodal;
-import waffles.utils.geom.spatial.bounds.Bounds;
 import waffles.utils.geom.spatial.bounds.owners.Bounded;
 import waffles.utils.sets.arboreal.Arboreal;
 
@@ -48,17 +47,11 @@ public interface ArborealSpace<O> extends Bounded, Arboreal, Space<O>
 	
 	
 	@Override
-	public abstract SpatialNodal Root();
-	
-	@Override
 	public abstract Query<O> Query();
 	
 	@Override
-	public default Bounds Bounds()
-	{
-		return Root().Bounds();
-	}
-		
+	public abstract SpatialNodal Root();
+	
 	@Override
 	public default int Dimension()
 	{

@@ -16,7 +16,6 @@ import waffles.utils.sets.arboreal.arborus.Arborus;
  * @see ArborealSpace
  * @see SpatialNodal
  */
-@FunctionalInterface
 public interface NodalSpace<N extends SpatialNodal> extends ArborealSpace<N>, Arborus<N>
 {
 	/**

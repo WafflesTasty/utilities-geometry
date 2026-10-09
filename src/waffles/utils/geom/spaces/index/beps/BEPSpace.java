@@ -163,6 +163,12 @@ public class BEPSpace<E extends Enum<E>> extends BEPTree<E> implements IndexBore
 	
 	
 	@Override
+	public Bounds Bounds()
+	{
+		return Root().Bounds();
+	}
+	
+	@Override
 	public Query<E> Query()
 	{
 		return () -> this;

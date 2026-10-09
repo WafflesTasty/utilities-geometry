@@ -6,8 +6,6 @@ import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.geom.spaces.arboreal.NodalSpace;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarBoreal;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarNode;
 import waffles.utils.geom.spatial.bounds.Bounds;
 import waffles.utils.sets.arboreal.Tree;
 import waffles.utils.sets.arboreal.binary.BiTree;
@@ -20,8 +18,8 @@ import waffles.utils.sets.arboreal.binary.BiTree;
  * @version 1.1
  *
  * 
- * @see PlanarBoreal
- * @see PlanarNode
+ * @see OrtoNode
+ * @see OrtoBoreal
  * @see NodalSpace
  * @see BiTree
  */
@@ -36,8 +34,8 @@ public class OrtoTree extends Tree implements OrtoBoreal<OrtoNode>, NodalSpace<O
 	 *
 	 * 
 	 * @see NodalSpace
-	 * @see PlanarBoreal
-	 * @see PlanarNode
+	 * @see OrtoBoreal
+	 * @see OrtoNode
 	 */
 	public static interface Query extends OrtoBoreal.Query<OrtoNode>, NodalSpace.Query<OrtoNode>
 	{		

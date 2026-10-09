@@ -1,6 +1,6 @@
 package waffles.utils.geom.spaces.arboreal.nodal;
 
-import waffles.utils.geom.shapes.Geometry;
+import waffles.utils.geom.spatial.maps.data.unary.Positioned;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 
 /**
@@ -11,10 +11,10 @@ import waffles.utils.sets.utilities.arboreal.Nodal;
  * @version 1.1
  *
  * 
- * @see Geometry
+ * @see Positioned
  * @see Nodal
  */
-public interface SpatialNodal extends Nodal, Geometry
+public interface SpatialNodal extends Positioned, Nodal
 {
 	/**
 	 * Returns the parent of the {@code SpatialNodal}.

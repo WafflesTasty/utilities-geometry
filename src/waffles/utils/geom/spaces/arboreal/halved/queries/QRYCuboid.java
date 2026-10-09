@@ -1,11 +1,11 @@
-package waffles.utils.geom.spaces.arboreal.planar.queries;
+package waffles.utils.geom.spaces.arboreal.halved.queries;
 
 import java.util.Iterator;
 
 import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
-import waffles.utils.geom.shapes.linear.halved.Plane;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarNodal;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarNode;
+import waffles.utils.geom.shapes.linear.halved.HSpace;
+import waffles.utils.geom.spaces.arboreal.halved.HalvedNodal;
+import waffles.utils.geom.spaces.arboreal.halved.HalvedNode;
 import waffles.utils.sets.queues.Queue;
 import waffles.utils.sets.queues.wrapper.FIFOQueue;
 
@@ -18,13 +18,13 @@ import waffles.utils.sets.queues.wrapper.FIFOQueue;
  *
  *
  * @param <N>  a nodal type
- * @see PlanarNodal
+ * @see HalvedNodal
  * @see Iterator
  */
-public class QRYCuboid<N extends PlanarNodal> implements Iterator<N>
+public class QRYCuboid<N extends HalvedNodal> implements Iterator<N>
 {
-	private HyperCuboid cb;
-	private Queue<PlanarNodal> nodes;
+	private HyperCuboid cube;
+	private Queue<HalvedNodal> nodes;
 	
 	/**
 	 * Creates a new {@code QRYCuboid}.
@@ -39,7 +39,7 @@ public class QRYCuboid<N extends PlanarNodal> implements Iterator<N>
 	{
 		nodes = new FIFOQueue<>();
 		nodes.push(r);
-		cb = c;
+		cube = c;
 	}
 
 	
@@ -53,12 +53,12 @@ public class QRYCuboid<N extends PlanarNodal> implements Iterator<N>
 	public N next()
 	{
 		N curr = (N) nodes.pop();
-		PlanarNode n = curr.Arch();		
-		Plane p = curr.Plane();
+		HalvedNode n = curr.Arch();		
+		HSpace s = curr.Plane();
 
-		if(p.contains(cb))
+		if(s.contains(cube))
 			nodes.push(n.RChild());
-		else if(!p.intersects(cb))
+		else if(!s.intersects(cube))
 			nodes.push(n.LChild());
 		else
 		{

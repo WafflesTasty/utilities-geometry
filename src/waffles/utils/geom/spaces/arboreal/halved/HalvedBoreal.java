@@ -1,18 +1,18 @@
-package waffles.utils.geom.spaces.arboreal.planar;
+package waffles.utils.geom.spaces.arboreal.halved;
 
 import java.util.Iterator;
 
 import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.geom.spaces.arboreal.ArborealSpace;
-import waffles.utils.geom.spaces.arboreal.planar.queries.QRYCuboid;
-import waffles.utils.geom.spaces.arboreal.planar.queries.QRYPoint;
+import waffles.utils.geom.spaces.arboreal.halved.queries.QRYCuboid;
+import waffles.utils.geom.spaces.arboreal.halved.queries.QRYPoint;
 import waffles.utils.sets.arboreal.Arboreal;
 import waffles.utils.sets.arboreal.binary.BiArboreal;
 
 /**
- * A {@code PlanarBoreal} defines a planar splitting {@code Arboreal} structure.
- * It provides a framework for a {@code PlanarNodal} tree space.
+ * A {@code HalvedBoreal} is a plane splitting {@code ArborealSpace}.
+ * Each node separates the subspace into an inside and an outside.
  *
  * @author Waffles
  * @since 11 Feb 2026
@@ -24,10 +24,10 @@ import waffles.utils.sets.arboreal.binary.BiArboreal;
  * @see BiArboreal
  * @see Arboreal
  */
-public interface PlanarBoreal<O> extends ArborealSpace<O>, BiArboreal, Arboreal.Mutable
+public interface HalvedBoreal<O> extends ArborealSpace<O>, BiArboreal, Arboreal.Mutable
 {
 	/**
-	 * A {@code PlanarBoreal.Query} defines queries for a {@code PlanarBoreal} tree.
+	 * A {@code HalvedBoreal.Query} defines queries for a {@code HalvedBoreal} tree.
 	 *
 	 * @author Waffles
 	 * @since 16 Feb 2026
@@ -47,10 +47,11 @@ public interface PlanarBoreal<O> extends ArborealSpace<O>, BiArboreal, Arboreal.
 		 * @return   a node iterator
 		 * 
 		 * 
+		 * @see HalvedNodal
 		 * @see HyperCuboid
 		 * @see Iterator
 		 */
-		public default <N extends PlanarNodal> Iterator<N> Nodes(HyperCuboid c)
+		public default <N extends HalvedNodal> Iterator<N> Nodes(HyperCuboid c)
 		{
 			return new QRYCuboid<>((N) Tree().Root(), c);
 		}
@@ -62,22 +63,23 @@ public interface PlanarBoreal<O> extends ArborealSpace<O>, BiArboreal, Arboreal.
 		 * @return   a node iterator
 		 * 
 		 * 
+		 * @see HalvedNodal
 		 * @see Iterator
 		 * @see Point
 		 */
-		public default <N extends PlanarNodal> Iterator<N> Nodes(Point p)
+		public default <N extends HalvedNodal> Iterator<N> Nodes(Point p)
 		{
 			return new QRYPoint<>((N) Tree().Root(), p);
 		}
 		
 		
 		@Override
-		public abstract PlanarBoreal<O> Tree();
+		public abstract HalvedBoreal<O> Tree();
 	}
 
 	
 	@Override
-	public abstract PlanarNodal Root();
+	public abstract HalvedNodal Root();
 
 	@Override
 	public abstract Query<O> Query();

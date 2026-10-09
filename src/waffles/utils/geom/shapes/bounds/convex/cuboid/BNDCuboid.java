@@ -87,7 +87,7 @@ public interface BNDCuboid extends BNDGeometry
 	{
 		return m -> new Transform(this, m);
 	}
-	
+
 	@Override
 	public default float Diameter()
 	{

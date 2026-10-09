@@ -146,7 +146,7 @@ public class Collision implements Algorithmic, Sourced<Collidable>
 	 * Creates a new {@code Collision}.
 	 * 
 	 * @param s  a collidable source
-	 * @param e  an arror margin
+	 * @param e  an error margin
 	 * 
 	 * 
 	 * @see Collidable

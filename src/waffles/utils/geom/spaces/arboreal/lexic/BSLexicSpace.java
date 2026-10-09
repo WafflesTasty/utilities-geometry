@@ -1,5 +1,6 @@
 package waffles.utils.geom.spaces.arboreal.lexic;
 
+import waffles.utils.geom.spatial.bounds.Bounds;
 import waffles.utils.geom.spatial.maps.data.unary.Positioned;
 import waffles.utils.lang.utilities.patterns.lexic.LexicOrder;
 import waffles.utils.sets.arboreal.binary.search.BSTree;
@@ -67,6 +68,12 @@ public class BSLexicSpace<P extends Positioned> extends BSTree<P> implements Lex
 		}
 	}
 
+	
+	@Override
+	public Bounds Bounds()
+	{
+		return Root().Bounds();
+	}
 	
 	@Override
 	public int compare(P o1, P o2)

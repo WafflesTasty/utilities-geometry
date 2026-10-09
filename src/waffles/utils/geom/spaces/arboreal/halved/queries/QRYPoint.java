@@ -1,14 +1,14 @@
-package waffles.utils.geom.spaces.arboreal.planar.queries;
+package waffles.utils.geom.spaces.arboreal.halved.queries;
 
 import java.util.Iterator;
 
-import waffles.utils.geom.shapes.linear.halved.Plane;
+import waffles.utils.geom.shapes.linear.halved.HSpace;
 import waffles.utils.geom.shapes.points.Point;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarNodal;
-import waffles.utils.geom.spaces.arboreal.planar.PlanarNode;
+import waffles.utils.geom.spaces.arboreal.halved.HalvedNodal;
+import waffles.utils.geom.spaces.arboreal.halved.HalvedNode;
 
 /**
- * A {@code QRYPoint} queries a point in a {@code PlanarBoreal}.
+ * A {@code QRYPoint} queries a point in a {@code HalvedBoreal}.
  *
  * @author Waffles
  * @since 31 Jul 2020
@@ -16,13 +16,13 @@ import waffles.utils.geom.spaces.arboreal.planar.PlanarNode;
  *
  *
  * @param <N>  a nodal type
- * @see PlanarNodal
+ * @see HalvedNodal
  * @see Iterator
  */
-public class QRYPoint<N extends PlanarNodal> implements Iterator<N>
+public class QRYPoint<N extends HalvedNodal> implements Iterator<N>
 {
 	private Point pnt;
-	private PlanarNodal next;
+	private HalvedNodal next;
 	
 	/**
 	 * Creates a new {@code QRYPoint}.
@@ -51,13 +51,13 @@ public class QRYPoint<N extends PlanarNodal> implements Iterator<N>
 	{
 		N curr = (N) next;
 		
-		PlanarNode n = next.Arch();
+		HalvedNode n = next.Arch();
 		if(n.isLeaf())
 			next = null;
 		else
 		{
-			Plane p = next.Plane();
-			if(p.contains(pnt))
+			HSpace s = next.Plane();
+			if(s.contains(pnt))
 				next = n.RChild();
 			else
 				next = n.LChild();			
