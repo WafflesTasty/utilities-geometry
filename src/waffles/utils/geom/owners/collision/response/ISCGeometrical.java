@@ -44,13 +44,13 @@ public class ISCGeometrical implements Response
 		LinearMap m1 = s.Transform();
 		LinearMap m2 = t.Transform();
 		
-		Geometry g = s.Shape();
-		Geometry h = t.Shape();
+		Geometry g1 = s.Shape();
+		Geometry g2 = t.Shape();
 		
 		map = new LinearInverse(m2);
 		map = new LinearCompose(map, m1);
-		h = new ConjugateSet((ConvexSet) h, map);
-		rsp = s.Shape().intersect(h);
+		g2 = new ConjugateSet((ConvexSet) g2, map);
+		rsp = g1.intersect(g2);
 		src = s;
 	}
 
