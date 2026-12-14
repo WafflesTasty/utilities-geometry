@@ -7,7 +7,7 @@ import waffles.utils.geom.spaces.arboreal.axial.orto.OrtoNodal;
 import waffles.utils.geom.spaces.arboreal.axial.orto.OrtoNode;
 
 /**
- * A {@code QRYCuboid} queries a cuboid in an {@code OrtoBoreal}.
+ * A {@code QRYGeometry} queries a cuboid in an {@code OrtoBoreal}.
  *
  * @author Waffles
  * @since 31 Jul 2020
@@ -24,7 +24,7 @@ public class QRYCuboid<N extends OrtoNodal> implements Iterator<N>
 	private HyperCuboid cbd;
 
 	/**
-	 * Creates a new {@code QRYCuboid}.
+	 * Creates a new {@code QRYGeometry}.
 	 * 
 	 * @param r  a root nodal
 	 * @param c  a cuboid

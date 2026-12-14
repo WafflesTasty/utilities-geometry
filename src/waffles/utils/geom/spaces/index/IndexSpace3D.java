@@ -1,6 +1,7 @@
 package waffles.utils.geom.spaces.index;
 
 import waffles.utils.geom.spaces.Space3D;
+import waffles.utils.geom.spaces.index.tiled.Tiled3D;
 import waffles.utils.sets.indexed.MutableIndex;
 import waffles.utils.sets.utilities.indexed.coords.Coordination3D;
 
@@ -37,6 +38,10 @@ public interface IndexSpace3D<O, T> extends IndexSpace<O, T>, Space3D<O>, Coordi
 	{
 		// NOT APPLICABLE
 	}
+	
+	
+	@Override
+	public abstract Tiled3D Tile(int... crd);
 	
 	@Override
 	public default int Dimension()

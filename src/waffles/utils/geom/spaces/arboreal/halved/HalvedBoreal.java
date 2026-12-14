@@ -2,10 +2,10 @@ package waffles.utils.geom.spaces.arboreal.halved;
 
 import java.util.Iterator;
 
-import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
+import waffles.utils.geom.shapes.Geometry;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.geom.spaces.arboreal.ArborealSpace;
-import waffles.utils.geom.spaces.arboreal.halved.queries.QRYCuboid;
+import waffles.utils.geom.spaces.arboreal.halved.queries.QRYGeometry;
 import waffles.utils.geom.spaces.arboreal.halved.queries.QRYPoint;
 import waffles.utils.sets.arboreal.Arboreal;
 import waffles.utils.sets.arboreal.binary.BiArboreal;
@@ -41,19 +41,19 @@ public interface HalvedBoreal<O> extends ArborealSpace<O>, BiArboreal, Arboreal.
 	public static interface Query<O> extends ArborealSpace.Query<O>, BiArboreal.Query<O>
 	{		
 		/**
-		 * Iterates over nodes at a cuboid in a {@code PlanarBoreal}.
+		 * Iterates over nodes at a shape in a {@code HalvedBoreal}.
 		 * 
-		 * @param c  a target cuboid
+		 * @param s  a target shape
 		 * @return   a node iterator
 		 * 
 		 * 
+		 * @see Geometry
 		 * @see HalvedNodal
-		 * @see HyperCuboid
 		 * @see Iterator
 		 */
-		public default <N extends HalvedNodal> Iterator<N> Nodes(HyperCuboid c)
+		public default <N extends HalvedNodal> Iterator<N> Nodes(Geometry s)
 		{
-			return new QRYCuboid<>((N) Tree().Root(), c);
+			return new QRYGeometry<>((N) Tree().Root(), s);
 		}
 		
 		/**

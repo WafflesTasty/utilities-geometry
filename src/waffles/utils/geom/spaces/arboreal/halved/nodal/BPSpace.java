@@ -13,7 +13,6 @@ import waffles.utils.geom.spaces.arboreal.halved.nodal.collide.BPCollision;
 import waffles.utils.geom.spatial.bounds.Bounds;
 import waffles.utils.sets.arboreal.binary.BiArboreal;
 import waffles.utils.sets.arboreal.binary.BiTree;
-import waffles.utils.sets.utilities.arboreal.iterators.data.DataIterator;
 
 /**
  * A {@code BPSpace} is a binary partition space implemented as a {@code HalvedBoreal}.
@@ -73,13 +72,13 @@ public class BPSpace extends BiTree implements Collidable, HalvedBoreal<BPNode>,
 		@Override
 		public Iterator<BPNode> at(Point p)
 		{
-			return new DataIterator<>(Nodes(p));
+			return Nodes(p);
 		}
 		
 		@Override
 		public Iterator<BPNode> in(HyperCuboid c)
 		{
-			return new DataIterator<>(Nodes(c));
+			return Nodes(c);
 		}
 		
 		@Override
@@ -125,35 +124,9 @@ public class BPSpace extends BiTree implements Collidable, HalvedBoreal<BPNode>,
 	{
 		this(HyperCuboid.create(o, s));
 	}
-
-	/**
-	 * Checks containment of a {@code Point}.
-	 * 
-	 * @param o  a point
-	 * @return  {@code true} if contained
-	 * 
-	 * 
-	 * @see Point
-	 */
-	public boolean contains(Point o)
-	{		
-		if(box.contains(o))
-		{
-			BPNode n = search(o);
-			if(n == null)
-			{
-				return false;
-			}
-			
-			HSpace s = n.Plane();
-			return s.contains(o);
-		}
 		
-		return false;
-	}
-	
 	/**
-	 * Searches a {@code BPNode} at a point.
+	 * Searches a {@code BPNode}.
 	 * 
 	 * @param o  a point
 	 * @return   a node
@@ -188,17 +161,17 @@ public class BPSpace extends BiTree implements Collidable, HalvedBoreal<BPNode>,
 	{
 		return new Query();
 	}
-			
-	@Override
-	public Factory Factory()
-	{
-		return () -> this;
-	}
-		
+					
 	@Override
 	public BPCollision Collision()
 	{
 		return new BPCollision(this);
+	}
+	
+	@Override
+	public Factory Factory()
+	{
+		return () -> this;
 	}
 	
 	@Override

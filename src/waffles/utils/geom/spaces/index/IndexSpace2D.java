@@ -1,6 +1,7 @@
 package waffles.utils.geom.spaces.index;
 
 import waffles.utils.geom.spaces.Space2D;
+import waffles.utils.geom.spaces.index.tiled.Tiled2D;
 import waffles.utils.sets.indexed.MutableIndex;
 import waffles.utils.sets.utilities.indexed.coords.Coordination2D;
 
@@ -37,6 +38,10 @@ public interface IndexSpace2D<O, T> extends IndexSpace<O, T>, Space2D<O>, Coordi
 	{
 		// NOT APPLICABLE
 	}
+	
+	
+	@Override
+	public abstract Tiled2D Tile(int... crd);
 	
 	@Override
 	public default int Dimension()

@@ -1,6 +1,7 @@
 package waffles.utils.geom.spaces.arboreal.halved.nodal.collide;
 
 import waffles.utils.geom.Collidable;
+import waffles.utils.geom.shapes.Geometry;
 import waffles.utils.geom.shapes.collision.Collision;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.geom.spaces.arboreal.halved.nodal.BPSpace;
@@ -45,6 +46,28 @@ public class BPCollision extends Collision
 		super(s, e);
 	}
 	
+	
+	@Override
+	public Response intersect(Collidable c)
+	{
+		BPSpace s = Source();
+
+		// Eliminate points.
+		if(c instanceof Point)
+		{
+			Point p = (Point) c;
+			return new CNTPoint(s, p);
+		}
+		
+		// Eliminate geometry.
+		if(c instanceof Geometry)
+		{
+			Geometry g = (Geometry) c;
+			return new ISCGeometry(s, g);
+		}
+		
+		return () -> s;
+	}
 	
 	@Override
 	public Response contain(Collidable c)
